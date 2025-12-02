@@ -20,7 +20,7 @@ import (
     "log"
     "time"
 
-	"github.com/KevinJoiner/AdventOfCode2024/aoc"
+	"github.com/KevinJoiner/AdventOfCode/aoc"
 )
 
 func main() {

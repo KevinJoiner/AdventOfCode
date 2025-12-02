@@ -1,5 +1,5 @@
-# 🎄 Advent of Code 2024 🎄
+# 🎄 Advent of Code 🎄
 
-Welcome to my Advent of Code 2024 repository! 🎅🏾✨
+Welcome to my Advent of Code repository! 🎅🏾✨
 
-🎁 Daily programming puzzles from [Advent of Code 2024](https://adventofcode.com/2024) 🎁
+🎁 Daily programming puzzles from [Advent of Code](https://adventofcode.com) 🎁
