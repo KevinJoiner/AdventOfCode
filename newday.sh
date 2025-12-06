@@ -10,7 +10,7 @@ if [ $# -ne 1 ]; then
 fi
 
 mkdir -p day$1
-
+touch day$1/input.txt
 # create main.go
 cat <<EOL > day$1/main.go
 package main
