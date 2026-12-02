@@ -25,69 +25,36 @@ func main() {
 }
 
 func puzzle1(rows [][]byte) any {
-	last := 50
-	cnt := 0
+	count := map[int]int{}
 	for _, row := range rows {
-		last = rotate(last, row)
-		if last == 0 {
-			cnt++
-		}
+		v, _ := strconv.Atoi(string(row))
+		count[v]++
 	}
-	return cnt
+	f, s, t := aoc.LargeNumber, aoc.LargeNumber, aoc.LargeNumber
+	fv, sv, tv := 0, 0, 0
+	for k, v := range count {
+		switch {
+		case v <= f:
+			tv = sv
+			sv = fv
+			fv = k
+			t = s
+			s = f
+			f = v
+		case v <= s:
+			tv = sv
+			sv = k
+			t = s
+			s = v
+		case v <= t:
+			tv = k
+			t = v
+		}
+
+	}
+	return fv * sv * tv
 }
 
 func puzzle2(rows [][]byte) any {
-	last := 50
-	cnt := 0
-	for _, row := range rows {
-		var clicks int
-		last, clicks = rotate2(last, row)
-		fmt.Println(string(row), last, clicks)
-		cnt += clicks
-	}
-	return cnt
-}
-
-func rotate(start int, combo []byte) int {
-	sign := 1
-	if combo[0] == 'L' {
-		sign = -1
-	}
-	dist, err := strconv.Atoi(string(combo[1:]))
-	if err != nil {
-		panic("invalid input string: " + err.Error())
-	}
-	pnt := ((start + (sign * dist)) % 100)
-	if pnt < 0 {
-		pnt += 100
-	}
-
-	return pnt
-}
-
-func rotate2(start int, combo []byte) (int, int) {
-	sign := 1
-	if combo[0] == 'L' {
-		sign = -1
-	}
-	dist, err := strconv.Atoi(string(combo[1:]))
-	if err != nil {
-		panic("invalid input string: " + err.Error())
-	}
-	pnt := (start + (sign * dist))
-	// fmt.Println(pnt)
-	clicks := sign * pnt / 100
-	pnt = pnt % 100
-
-	if pnt < 0 {
-		if start != 0 {
-			clicks++
-		}
-		pnt += 100
-	}
-	if pnt == 0 && sign == -1 {
-		clicks++
-	}
-	// fmt.Println(pnt)
-	return pnt, clicks
+	return nil
 }
